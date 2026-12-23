@@ -37,12 +37,14 @@ export default function SiteFrame({
             Fornsvenska.se
           </span>
           <a
-            href="https://oscarohrn.com"
+            href="https://oscarx.se/"
+            aria-label="Oscarx – hemsideportfölj"
+            title="Oscarx – hemsideportfölj"
             target="_blank"
-            rel="noreferrer"
-            className="micro whitespace-nowrap underline decoration-paper/45 underline-offset-[3px] transition-opacity duration-[140ms] hover:opacity-65"
+            rel="noopener noreferrer"
+            className="oscarx-wordmark"
           >
-            oscarohrn.com ↗
+            oscarx<span aria-hidden="true">.</span>
           </a>
         </footer>
       </div>

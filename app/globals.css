@@ -4141,5 +4141,26 @@ button.tillganglighet-ruta {
   color: var(--coral);
 }
 
+@font-face {
+  font-family: "Oscarx Wordmark";
+  src: url("/fonts/oscarx/wordmark.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 
+.oscarx-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 6px 3px;
+  color: var(--paper);
+  font: 700 clamp(20px, 5vw, 22px)/1 "Oscarx Wordmark", sans-serif;
+  letter-spacing: -0.105em;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 150ms;
+}
 
+.oscarx-wordmark span { color: var(--azure); }
+.oscarx-wordmark:is(:hover, :focus-visible) { opacity: 1; }
+.oscarx-wordmark:focus-visible { outline: 1px solid var(--azure); outline-offset: -2px; }
