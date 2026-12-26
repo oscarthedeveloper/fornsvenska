@@ -585,6 +585,108 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   APRÈS INLÄSNINGSVY (0–100 % ridå vid första besöket)
+   ------------------------------------------------------------------ */
+.startsida.ap-rot .ap-inlasning {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px var(--ap-pad) clamp(24px, 3.5vh, 38px);
+  background: var(--ap-night);
+  color: var(--ap-chalk);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.86s var(--ap-out);
+}
+
+.startsida.ap-rot .ap-inlasning--lyfter {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.startsida.ap-rot .ap-inlasning-topp {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+}
+
+.startsida.ap-rot .ap-inlasning-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.startsida.ap-rot .ap-inlasning-brand svg polygon {
+  fill: var(--ap-chalk);
+}
+
+.startsida.ap-rot .ap-inlasning-mitt {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.startsida.ap-rot .ap-inlasning-procent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.04em;
+  font-size: clamp(72px, 13vw, 184px);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.startsida.ap-rot .ap-inlasning-tecken {
+  font-size: 0.38em;
+  color: var(--ap-nordic-soft);
+  letter-spacing: 0;
+}
+
+.startsida.ap-rot .ap-inlasning-botten {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.startsida.ap-rot .ap-inlasning-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: color-mix(in srgb, var(--ap-chalk) 62%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.startsida.ap-rot .ap-inlasning-bana {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--ap-chalk) 16%, transparent);
+  overflow: hidden;
+}
+
+.startsida.ap-rot .ap-inlasning-fyll {
+  width: 100%;
+  height: 100%;
+  background: var(--ap-chalk);
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 90ms linear;
+}
+
+/* Håll hero-entrén pausad bakom ridån tills 100 % nåtts och ridån lyfter */
+.startsida.ap-rot[data-intro="laddar"] .ap-mask > span,
+.startsida.ap-rot[data-intro="laddar"] .ap-fade,
+.startsida.ap-rot[data-intro="laddar"] .ap-hero-poster,
+.startsida.ap-rot[data-intro="laddar"] .ap-hero-video {
+  animation-play-state: paused;
+}
+
 .startsida.ap-rot .ap-hero {
   background: var(--ap-paper);
 }
@@ -610,9 +712,18 @@
   position: absolute;
   inset: 0;
   background: #1d4b82;
-  will-change: clip-path;
-  clip-path: inset(0 0 0 0 round 0);
+  transform-origin: 50% 50%;
+  will-change: transform;
   overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.startsida.ap-rot .ap-hero-media-inre {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .startsida.ap-rot .ap-hero-poster,
@@ -633,6 +744,10 @@
   animation:
     apZoom 2.8s var(--ap-out) both,
     apAmbient 14s ease-in-out 2.8s infinite;
+}
+
+.startsida.ap-rot .ap-hero-poster--levande[data-skrollar="1"] {
+  animation-play-state: running, paused;
 }
 
 .startsida.ap-rot .ap-hero-video {
@@ -1052,6 +1167,8 @@
   padding: clamp(84px, 9vw, 118px) 0 clamp(36px, 4vw, 56px);
   overflow: hidden;
   border-top: 1px solid var(--ap-line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
 }
 
 .startsida.ap-rot .ap-footer-hd {
@@ -1260,6 +1377,10 @@
    REDUCERAD RÖRELSE
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
+  .startsida.ap-rot .ap-inlasning {
+    display: none !important;
+  }
+
   .startsida.ap-rot *,
   .startsida.ap-rot *::before,
   .startsida.ap-rot *::after {

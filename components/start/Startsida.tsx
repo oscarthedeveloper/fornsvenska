@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -11,10 +12,15 @@ import Sidfot from "../Sidfot";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Toppmeny from "./Toppmeny";
+import InlasningsVy, { type IntroFas } from "./InlasningsVy";
+import { prenumereraPaSkroll } from "@/components/LenisScroll";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { SAMLINGAR_GRID } from "./apresData";
 
 const SNABBTECKEN = ["þ", "æ", "ø"];
+
+/** Sätt till true när public/videos/viking-hero.mp4 har lagts på plats (slipper 404 + omrendering). */
+const HAR_HERO_VIDEO = false;
 
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v;
@@ -58,18 +64,26 @@ export default function Startsida({ children }: { children: ReactNode }) {
   const { redigerar } = useAdmin();
 
   // Gränssnittstillstånd
+  const [introFas, setIntroFas] = useState<IntroFas>("laddar");
   const [navTema, setNavTema] = useState<"media" | "light">("media");
-  const [videoTillganglig, setVideoTillganglig] = useState(true);
+  const [videoTillganglig, setVideoTillganglig] = useState(HAR_HERO_VIDEO);
   const [sokOrd, setSokOrd] = useState("");
 
-  // DOM-referenser för APRÈS skrollfysik
+  // DOM-referenser för GPU-accelererad skrollfysik
   const rootRef = useRef<HTMLDivElement | null>(null);
   const heroStageRef = useRef<HTMLDivElement | null>(null);
   const heroMediaRef = useRef<HTMLDivElement | null>(null);
+  const heroInnerRef = useRef<HTMLDivElement | null>(null);
+  const heroPosterRef = useRef<HTMLImageElement | null>(null);
   const heroCopyRef = useRef<HTMLDivElement | null>(null);
   const heroFootRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const sokInputRef = useRef<HTMLInputElement | null>(null);
+  const navTemaRef = useRef<"media" | "light">("media");
+
+  const hanteraIntroFas = useCallback((fas: IntroFas) => {
+    setIntroFas(fas);
+  }, []);
 
   // IntersectionObserver för alla sektioners hårlinje-, ordmask- och fokus-avslöjanden (.ap-obs -> .in)
   useEffect(() => {
@@ -98,71 +112,94 @@ export default function Startsida({ children }: { children: ReactNode }) {
     return () => io.disconnect();
   }, []);
 
-  // Skrollstyrd inramning av hero och växling av menyns färg.
+  /**
+   * GPU-optimerad skrollinramning av hero, direkt synkad med Lenis animationsframe:
+   * - Använder 100 % GPU-kompositerad scale3d/translate3d + mot-skalad inre bild
+   *   istället för clip-path: inset(... round ...), så att varje bildruta kostar 0 ms i CPU-paint.
+   * - Pausar bakgrundens subtila zoom-andning automatiskt medan besökaren skrollar.
+   */
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
 
     const uppdatera = () => {
-      raf = 0;
+      const stage = heroStageRef.current;
+      if (!stage) return;
+
       const vh = window.innerHeight || 1;
       const vw = window.innerWidth || 1;
+      const rect = stage.getBoundingClientRect();
+      const travel = Math.max(1, rect.height - vh);
+      const o = reduced || redigerar ? 0 : clamp01(-rect.top / travel);
+      const s = o < 0.5 ? 2 * o * o : 1 - Math.pow(-2 * o + 2, 2) / 2;
 
-      // 1. Hero sticky inset-fysik (exakt som .aph på APRÈS)
-      const stage = heroStageRef.current;
-      if (stage) {
-        const rect = stage.getBoundingClientRect();
-        const travel = Math.max(1, rect.height - vh);
-        const o = reduced || redigerar ? 0 : clamp01(-rect.top / travel);
-        const s = o < 0.5 ? 2 * o * o : 1 - Math.pow(-2 * o + 2, 2) / 2;
+      const padX = s * (vw < 810 ? 18 : 32);
+      const padTop = s * 74;
+      const padBot = s * (vw < 810 ? 24 : 36);
 
-        const padX = s * (vw < 810 ? 18 : 32);
-        const padTop = s * 74;
-        const padBot = s * (vw < 810 ? 24 : 36);
+      const sx = Math.max(0.5, (vw - 2 * padX) / vw);
+      const sy = Math.max(0.5, (vh - padTop - padBot) / vh);
+      const ty = (padTop - padBot) * 0.5;
 
-        if (heroMediaRef.current) {
-          heroMediaRef.current.style.clipPath = `inset(${padTop.toFixed(1)}px ${padX.toFixed(1)}px ${padBot.toFixed(1)}px ${padX.toFixed(1)}px round ${(s * 8).toFixed(1)}px)`;
+      if (heroMediaRef.current) {
+        if (s <= 0.0005) {
+          heroMediaRef.current.style.transform = "translate3d(0, 0, 0) scale3d(1, 1, 1)";
+          heroMediaRef.current.style.borderRadius = "0px";
+        } else {
+          const r = s * 8;
+          heroMediaRef.current.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale3d(${sx.toFixed(5)}, ${sy.toFixed(5)}, 1)`;
+          heroMediaRef.current.style.borderRadius = `${(r / sx).toFixed(2)}px / ${(r / sy).toFixed(2)}px`;
         }
-        if (heroCopyRef.current) {
-          heroCopyRef.current.style.transform = `translate3d(0, calc(-50% - ${(s * 60).toFixed(1)}px), 0)`;
-          heroCopyRef.current.style.opacity = String(
-            (1 - clamp01((o - 0.32) / 0.36)).toFixed(3)
-          );
-        }
-        if (heroFootRef.current) {
-          heroFootRef.current.style.opacity = String(
-            (1 - clamp01(o / 0.24)).toFixed(3)
-          );
-          heroFootRef.current.style.pointerEvents = o > 0.2 ? "none" : "";
-        }
+      }
 
-        const skaVaraLjus = (rect.top < -vh * 0.24 && s > 0.28) || rect.bottom < 68;
-        setNavTema((prev) => {
-          const nasta = skaVaraLjus ? "light" : "media";
-          return prev === nasta ? prev : nasta;
-        });
-
-        // Pausa/spela video automatiskt utanför vy
-        const vid = videoRef.current;
-        if (vid && videoTillganglig) {
-          const synlig = rect.bottom > 0 && rect.top < vh;
-          if (synlig && vid.paused) vid.play().catch(() => {});
-          if (!synlig && !vid.paused) vid.pause();
+      if (heroInnerRef.current) {
+        if (s <= 0.0005) {
+          heroInnerRef.current.style.transform = "translate3d(0, 0, 0) scale3d(1, 1, 1)";
+        } else {
+          heroInnerRef.current.style.transform = `translate3d(0, ${(-ty / sy).toFixed(2)}px, 0) scale3d(${(1 / sx).toFixed(5)}, ${(1 / sy).toFixed(5)}, 1)`;
         }
+      }
+
+      // Pausa den långsamma bildandningen under pågående skroll för ren GPU-komposition
+      if (heroPosterRef.current) {
+        heroPosterRef.current.dataset.skrollar = s > 0.004 ? "1" : "0";
+      }
+
+      if (heroCopyRef.current) {
+        heroCopyRef.current.style.transform = `translate3d(0, calc(-50% - ${(s * 60).toFixed(1)}px), 0)`;
+        heroCopyRef.current.style.opacity = String(
+          (1 - clamp01((o - 0.32) / 0.36)).toFixed(3)
+        );
+      }
+
+      if (heroFootRef.current) {
+        heroFootRef.current.style.opacity = String(
+          (1 - clamp01(o / 0.24)).toFixed(3)
+        );
+        heroFootRef.current.style.pointerEvents = o > 0.2 ? "none" : "";
+      }
+
+      const skaVaraLjus = (rect.top < -vh * 0.24 && s > 0.28) || rect.bottom < 68;
+      const nastaTema = skaVaraLjus ? "light" : "media";
+      if (navTemaRef.current !== nastaTema) {
+        navTemaRef.current = nastaTema;
+        setNavTema(nastaTema);
+      }
+
+      // Pausa/spela video automatiskt utanför vy
+      const vid = videoRef.current;
+      if (vid && videoTillganglig) {
+        const synlig = rect.bottom > 0 && rect.top < vh;
+        if (synlig && vid.paused) vid.play().catch(() => {});
+        if (!synlig && !vid.paused) vid.pause();
       }
     };
 
-    const onScrollOrResize = () => {
-      if (!raf) raf = requestAnimationFrame(uppdatera);
-    };
-
     uppdatera();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize);
+    const avprenumerera = prenumereraPaSkroll(uppdatera);
+    window.addEventListener("resize", uppdatera);
     return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
+      avprenumerera();
+      window.removeEventListener("resize", uppdatera);
     };
   }, [redigerar, videoTillganglig]);
 
@@ -176,41 +213,46 @@ export default function Startsida({ children }: { children: ReactNode }) {
     <div
       ref={rootRef}
       className="startsida ap-rot"
+      data-intro={introFas}
       data-redigerar={redigerar ? "1" : undefined}
     >
+      <InlasningsVy onFasAndring={hanteraIntroFas} />
       <Toppmeny navTema={navTema} />
 
       <main id="ap-main">
         {/* ==================================================================
-            HERO — Sticky 1.9×100svh med skroll-inset, kortvideo & vänstertext
+            HERO — Sticky 1.9×100svh med GPU-skroll-inset, kortvideo & vänstertext
             ================================================================== */}
         <section className="ap-hero" id="top">
           <div ref={heroStageRef} className="ap-hero-stage">
             <div className="ap-hero-stick">
               <div ref={heroMediaRef} className="ap-hero-media">
-                <img
-                  src="/images/start/viking-hero-poster.jpg"
-                  alt="Realistisk nordisk viking i behornad hjälm, päls och solglasögon mot blå bergshimmel"
-                  fetchPriority="high"
-                  decoding="async"
-                  className={`ap-hero-poster ${!videoTillganglig ? "ap-hero-poster--levande" : ""}`}
-                />
-                {videoTillganglig && (
-                  <video
-                    ref={videoRef}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    poster="/images/start/viking-hero-poster.jpg"
-                    aria-label="Kortvideo på en viking i solglasögon som lugnt vrider huvudet i nordiskt bergsljus"
-                    onError={() => setVideoTillganglig(false)}
-                    className="ap-hero-video"
-                  >
-                    <source src="/videos/viking-hero.mp4" type="video/mp4" />
-                  </video>
-                )}
+                <div ref={heroInnerRef} className="ap-hero-media-inre">
+                  <img
+                    ref={heroPosterRef}
+                    src="/images/start/viking-hero-poster.jpg"
+                    alt="Realistisk nordisk viking i behornad hjälm, päls och solglasögon mot blå bergshimmel"
+                    fetchPriority="high"
+                    decoding="async"
+                    className={`ap-hero-poster ${!videoTillganglig ? "ap-hero-poster--levande" : ""}`}
+                  />
+                  {videoTillganglig && (
+                    <video
+                      ref={videoRef}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      poster="/images/start/viking-hero-poster.jpg"
+                      aria-label="Kortvideo på en viking i solglasögon som lugnt vrider huvudet i nordiskt bergsljus"
+                      onError={() => setVideoTillganglig(false)}
+                      className="ap-hero-video"
+                    >
+                      <source src="/videos/viking-hero.mp4" type="video/mp4" />
+                    </video>
+                  )}
+                </div>
               </div>
 
               {/* Vänsterställd monumental typografi */}
@@ -230,7 +272,7 @@ export default function Startsida({ children }: { children: ReactNode }) {
               </div>
 
               {/* Nederkant i Hero: Skroll-indikator till vänster */}
-              <div ref={heroFootRef} className="ap-hero-foot ap-fade" style={{ animationDelay: "0.5s" }}>
+              <div ref={heroFootRef} className="ap-hero-foot ap-fade" style={{ animationDelay: "0.45s" }}>
                 <a href="#samlingar" className="ap-hero-go">
                   <i aria-hidden="true">↓</i>
                   <span>Skrolla</span>

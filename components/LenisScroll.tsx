@@ -4,12 +4,43 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type Lenis from "lenis";
 
+type SkrollLyssnare = () => void;
+
+let aktivLenis: Lenis | null = null;
+let lenisLas = false;
+const lyssnare = new Set<SkrollLyssnare>();
+
 /**
- * Global mjuk skrollning med Lenis.js.
- *
- * Laddas dynamiskt på klientsidan i useEffect så att Next.js SSR-server
- * aldrig försöker ladda ESM-paketet via serverns vendor-chunks.
+ * Prenumerera på skroll-uppdateringar i exakt samma animationsframe som Lenis.
+ * Faller automatiskt tillbaka på passivt window-scroll om Lenis är avstängt
+ * (t.ex. vid prefers-reduced-motion).
  */
+export function prenumereraPaSkroll(fn: SkrollLyssnare): () => void {
+  lyssnare.add(fn);
+
+  const onNativeScroll = () => {
+    if (!aktivLenis) fn();
+  };
+  window.addEventListener("scroll", onNativeScroll, { passive: true });
+
+  return () => {
+    lyssnare.delete(fn);
+    window.removeEventListener("scroll", onNativeScroll);
+  };
+}
+
+/** Låser/öppnar skroll under den inledande inläsningsridån. */
+export function sattLenisLas(last: boolean) {
+  lenisLas = last;
+  if (!aktivLenis) return;
+  if (last) {
+    aktivLenis.stop();
+  } else {
+    aktivLenis.start();
+    aktivLenis.resize();
+  }
+}
+
 export default function LenisScroll() {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
@@ -19,6 +50,10 @@ export default function LenisScroll() {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let instance: Lenis | null = null;
     let disposed = false;
+
+    const meddelaLyssnare = () => {
+      lyssnare.forEach((fn) => fn());
+    };
 
     const startLenis = async () => {
       if (mediaQuery.matches || instance || disposed) return;
@@ -43,7 +78,13 @@ export default function LenisScroll() {
           ),
       });
 
+      instance.on("scroll", meddelaLyssnare);
       lenisRef.current = instance;
+      aktivLenis = instance;
+
+      if (lenisLas) {
+        instance.stop();
+      }
     };
 
     const stopLenis = () => {
@@ -51,6 +92,7 @@ export default function LenisScroll() {
       instance.destroy();
       instance = null;
       lenisRef.current = null;
+      aktivLenis = null;
     };
 
     const onMotionChange = () => {
