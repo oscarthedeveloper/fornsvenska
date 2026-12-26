@@ -2,16 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 /**
  * Global mjuk skrollning med Lenis.js.
  *
- * - Respekterar användarens inställning för minskad rörelse (prefers-reduced-motion).
- * - Släpper igenom inre skrollpaneler (allowNestedScroll), kartor (.leaflet-container),
- *   modaler/menyer och element märkta med data-lenis-prevent.
- * - Hanterar ankarlänkar (#...) mjukt med kompensation för den fasta toppmenyn.
- * - Nollställer Lenis skrollposition vid sidbyte i Next.js App Router.
+ * Laddas dynamiskt på klientsidan i useEffect så att Next.js SSR-server
+ * aldrig försöker ladda ESM-paketet via serverns vendor-chunks.
  */
 export default function LenisScroll() {
   const pathname = usePathname();
@@ -21,11 +18,15 @@ export default function LenisScroll() {
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let instance: Lenis | null = null;
+    let disposed = false;
 
-    const startLenis = () => {
-      if (mediaQuery.matches || instance) return;
+    const startLenis = async () => {
+      if (mediaQuery.matches || instance || disposed) return;
 
-      instance = new Lenis({
+      const { default: LenisCtor } = await import("lenis");
+      if (disposed || mediaQuery.matches || instance) return;
+
+      instance = new LenisCtor({
         autoRaf: true,
         autoToggle: true,
         allowNestedScroll: true,
@@ -56,14 +57,15 @@ export default function LenisScroll() {
       if (mediaQuery.matches) {
         stopLenis();
       } else {
-        startLenis();
+        void startLenis();
       }
     };
 
-    startLenis();
+    void startLenis();
     mediaQuery.addEventListener("change", onMotionChange);
 
     return () => {
+      disposed = true;
       mediaQuery.removeEventListener("change", onMotionChange);
       stopLenis();
     };
