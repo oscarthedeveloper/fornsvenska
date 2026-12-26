@@ -26,12 +26,14 @@
 
   position: relative;
   width: 100%;
+  height: auto;
   min-height: 100svh;
   background: var(--ap-paper);
   color: var(--ap-ink);
   font-family: var(--font-display), Georgia, serif;
   font-size: 17px;
   line-height: 1.55;
+  overflow-y: visible;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Newsreader, IBM_Plex_Sans } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./start.css";
 import AdminProvider from "@/components/admin/AdminContext";
 import AdminBar from "@/components/admin/AdminBar";
+import LenisScroll from "@/components/LenisScroll";
 
 import { arPreviewMiljo } from "@/app/robots";
 
@@ -67,6 +69,7 @@ export default function RootLayout({
   return (
     <html lang="sv" className={`${display.variable} ${plex.variable}`}>
       <body>
+        <LenisScroll />
         <AdminProvider>
           {children}
           <AdminBar />
