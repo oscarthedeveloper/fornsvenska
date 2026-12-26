@@ -192,7 +192,7 @@
 }
 
 .startsida.ap-rot .ap-obs.in .ap-fw {
-  filter: blur(0);
+  filter: none;
   opacity: 1;
 }
 
@@ -208,6 +208,8 @@
 }
 
 .startsida.ap-rot .ap-nav-bar {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   column-gap: 24px;
@@ -215,15 +217,24 @@
   height: 68px;
   padding-inline: var(--ap-pad);
   transition:
-    background-color 0.38s var(--ap-out),
     color 0.38s var(--ap-out),
-    border-color 0.38s var(--ap-out),
-    backdrop-filter 0.38s var(--ap-out);
+    border-color 0.38s var(--ap-out);
   border-bottom: 1px solid transparent;
 }
 
+.startsida.ap-rot .ap-nav-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(253, 251, 239, 0.96);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.32s var(--ap-out);
+}
+
 .startsida.ap-rot .ap-nav--media .ap-nav-bar {
-  background: transparent;
   color: #ffffff;
 }
 
@@ -232,11 +243,12 @@
 }
 
 .startsida.ap-rot .ap-nav--light .ap-nav-bar {
-  background: color-mix(in srgb, var(--ap-paper) 84%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   color: var(--ap-ink);
   border-bottom-color: var(--ap-line);
+}
+
+.startsida.ap-rot .ap-nav--light .ap-nav-bar::before {
+  opacity: 1;
 }
 
 .startsida.ap-rot .ap-brand {
@@ -328,22 +340,36 @@
   color: var(--ap-ink);
 }
 
-@keyframes apPulse {
+@keyframes apPulseGpu {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 92, 57, 0.72);
+    transform: scale(1);
+    opacity: 0.68;
   }
-  70%,
+  75%,
   100% {
-    box-shadow: 0 0 0 8px rgba(255, 92, 57, 0);
+    transform: scale(2.6);
+    opacity: 0;
   }
 }
 
 .startsida.ap-rot .ap-puls-prick {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--ap-accent);
-  animation: apPulse 2.4s infinite;
+  flex: none;
+}
+
+.startsida.ap-rot .ap-puls-prick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ap-accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: apPulseGpu 2.4s var(--ap-out) infinite;
 }
 
 .startsida.ap-rot .ap-meny-knapp {
@@ -712,18 +738,8 @@
   position: absolute;
   inset: 0;
   background: #1d4b82;
-  transform-origin: 50% 50%;
-  will-change: transform;
   overflow: hidden;
-  backface-visibility: hidden;
-}
-
-.startsida.ap-rot .ap-hero-media-inre {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 50%;
-  will-change: transform;
-  backface-visibility: hidden;
+  contain: strict;
 }
 
 .startsida.ap-rot .ap-hero-poster,
@@ -736,46 +752,78 @@
   object-position: 72% 28%;
 }
 
-.startsida.ap-rot .ap-hero-poster {
-  animation: apZoom 2.8s var(--ap-out) both;
-}
-
-.startsida.ap-rot .ap-hero-poster--levande {
-  animation:
-    apZoom 2.8s var(--ap-out) both,
-    apAmbient 14s ease-in-out 2.8s infinite;
-}
-
-.startsida.ap-rot .ap-hero-poster--levande[data-skrollar="1"] {
-  animation-play-state: running, paused;
-}
-
+.startsida.ap-rot .ap-hero-poster,
 .startsida.ap-rot .ap-hero-video {
-  animation: apZoom 2.8s var(--ap-out) both;
+  animation: apZoom 1.35s var(--ap-out);
 }
 
-/* Exakt APRÈS mjuk vänstervinjett så vit rubrik över bergshimlen är knivskarp */
+/* 4 solida papperslister som glider in med 100 % GPU-translate3d (0 repaint, 0 border-radius-masker) */
+.startsida.ap-rot .ap-ram {
+  position: absolute;
+  z-index: 2;
+  background: var(--ap-paper);
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.startsida.ap-rot .ap-ram--topp {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 74px;
+  transform: translate3d(0, -100%, 0);
+}
+
+.startsida.ap-rot .ap-ram--botten {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  transform: translate3d(0, 100%, 0);
+}
+
+.startsida.ap-rot .ap-ram--vanster {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  transform: translate3d(-100%, 0, 0);
+}
+
+.startsida.ap-rot .ap-ram--hoger {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  transform: translate3d(100%, 0, 0);
+}
+
+/* Mjuk vänstervinjett så vit rubrik över bergshimlen är knivskarp (2 lätta pass istället för 4) */
 .startsida.ap-rot .ap-hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(50% 46% at 22% 46%, rgba(8, 22, 46, 0.36), transparent 74%),
-    radial-gradient(110% 70% at 0% 0%, rgba(8, 22, 46, 0.32), transparent 60%),
-    linear-gradient(to bottom, rgba(8, 22, 46, 0.22), transparent 22%),
-    linear-gradient(to top, rgba(8, 22, 46, 0.28), transparent 20%);
+    radial-gradient(64% 58% at 18% 44%, rgba(8, 22, 46, 0.38), transparent 76%),
+    linear-gradient(to bottom, rgba(8, 22, 46, 0.24) 0%, transparent 22%, transparent 80%, rgba(8, 22, 46, 0.26) 100%);
 }
 
-/* Vänsterställd Hero-text (vertikalt centrerad) */
+/* Vänsterställd Hero-text (vertikalt centrerad via CSS så JS slipper calc(-50%) under skroll) */
 .startsida.ap-rot .ap-hero-copy {
   position: absolute;
   left: var(--ap-pad);
-  top: 50%;
-  transform: translate3d(0, -50%, 0);
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translate3d(0, 0, 0);
   z-index: 3;
   max-width: min(56vw, 720px);
   color: #ffffff;
+  pointer-events: none;
   will-change: transform, opacity;
 }
 
@@ -875,7 +923,7 @@
   animation: apFade 1s var(--ap-out) both;
 }
 
-/* Hero nederkant: Skrollknapp + Frostad status-chip */
+/* Hero nederkant: Skrollknapp */
 .startsida.ap-rot .ap-hero-foot {
   position: absolute;
   left: var(--ap-pad);
@@ -886,6 +934,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
+  will-change: opacity;
 }
 
 .startsida.ap-rot .ap-hero-go {
@@ -1167,8 +1216,6 @@
   padding: clamp(84px, 9vw, 118px) 0 clamp(36px, 4vw, 56px);
   overflow: hidden;
   border-top: 1px solid var(--ap-line);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 540px;
 }
 
 .startsida.ap-rot .ap-footer-hd {
@@ -1447,8 +1494,16 @@
     height: 150svh;
   }
 
+  .startsida.ap-rot .ap-ram--botten {
+    height: 24px;
+  }
+
+  .startsida.ap-rot .ap-ram--vanster,
+  .startsida.ap-rot .ap-ram--hoger {
+    width: 18px;
+  }
+
   .startsida.ap-rot .ap-hero-copy {
-    top: 50%;
     right: var(--ap-pad);
     max-width: none;
   }

@@ -175,18 +175,6 @@ body {
   }
 }
 
-/* En skärmhöjd utan scroll — gäller ENBART startsidan, som märker ut sig
-   med .viewport-lock. Undersidorna (arkiv, dokument) måste kunna rulla.
-   Låser först när fönstret är tillräckligt högt: på låga fönster får sidan
-   hellre rulla någon centimeter än att innehållet klipps eller överlappar. */
-@media (min-width: 1024px) and (min-height: 800px) {
-  html:has(.viewport-lock),
-  body:has(.viewport-lock) {
-    height: 100%;
-    overflow: hidden;
-  }
-}
-
 /* ------------------------------------------------------------------
    TYPOGRAFI — Newsreader och IBM Plex Sans
    ------------------------------------------------------------------ */

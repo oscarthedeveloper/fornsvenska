@@ -10,7 +10,7 @@ type Sten = { slug: string; namn: string; signum: string; bild: string; alt: str
 type Ord = { id: string; ord: string; forklaring: string };
 
 function Rubrik({ nr, namn, href }: { nr: string; namn: string; href: string }) {
-  return <h2 className="mini-rubrik"><Link href={href}>
+  return <h2 className="mini-rubrik"><Link prefetch={false} href={href}>
     <span className="ap-micro">({nr})</span>{namn}<span aria-hidden="true">↗</span>
   </Link></h2>;
 }
@@ -37,7 +37,7 @@ function Grammatik() {
         <tr key={k}><th scope="row">{k}</th>{former[i].map((form, j) =>
           <td key={j}>{form.slice(0, stam)}<em>{form.slice(stam)}</em></td>)}</tr>)}</tbody>
     </table>
-    <Link className="mini-las" href="/grammatik/substantiv/fyrkasussystemet/oversikt">Utforska de fyra kasusen →</Link>
+    <Link prefetch={false} className="mini-las" href="/grammatik/substantiv/fyrkasussystemet/oversikt">Utforska de fyra kasusen →</Link>
   </section>;
 }
 
@@ -53,7 +53,7 @@ function Texter() {
     </div>
     <blockquote key={index + String(modern)} aria-live="polite">{modern ? t.tolkning : <>{t.fsvFore}<em>{t.fsvFokus}</em>{t.fsvEfter}</>}</blockquote>
     <div className="mini-rad">
-      <Link className="mini-las" href={t.href}>{t.verk} →</Link>
+      <Link prefetch={false} className="mini-las" href={t.href}>{t.verk} →</Link>
       <Pilar namn="text" index={index} antal={CITAT_FLIKAR.length} byt={byt} />
     </div>
   </section>;
@@ -94,13 +94,13 @@ function Runor({ stenar }: { stenar: Sten[] }) {
   return <section className="mini-runor ap-wrap">
     <Rubrik nr="04" namn="Runor" href="/runor" />
     <div className="mini-plansch">
-      <Link href={href}><img key={sten.slug} loading="lazy" src={sten.bild} alt={sten.alt} /></Link>
+      <Link prefetch={false} href={href}><img key={sten.slug} loading="lazy" decoding="async" src={sten.bild} alt={sten.alt} /></Link>
       <div aria-live="polite">
         <span className="ap-micro">{sten.signum} · {sten.kalla}</span>
         <h3>{sten.namn}</h3>
         <blockquote>”{sten.text}”</blockquote>
         <div className="mini-rad">
-          <Link className="mini-las" href={href}>Läs inskriften →</Link>
+          <Link prefetch={false} className="mini-las" href={href}>Läs inskriften →</Link>
           <Pilar namn="inskrift" index={index} antal={stenar.length} byt={byt} />
         </div>
       </div>
