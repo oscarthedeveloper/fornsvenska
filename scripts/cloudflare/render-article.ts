@@ -1,5 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import Sidfot from '../../components/Sidfot';
 import NavigationContent from '../../components/NavigationContent';
 
 /**
@@ -237,9 +238,6 @@ ${robotsMeta}  <link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}">
   </script>
   <link rel="stylesheet" href="/assets/style.css${options.styleVersion ? `?v=${escapeAttr(options.styleVersion)}` : ''}">
   <style>
-    .article-site-frame { margin: 3.5vw; border: 1px solid var(--ink); min-height: calc(100vh - 7vw); }
-    .article-site-frame > .start-nav { border-bottom: 1px solid var(--ink); }
-    .article-colophon { height: 34px; display:flex; align-items:center; justify-content:center; background:var(--ink); color:var(--paper); }
     .article-entry, .article-provenance { font-family:var(--font-display), Georgia, serif; }
     .site-container { box-sizing:border-box; width:100%; }
     .ordbok-citat {
@@ -257,11 +255,13 @@ ${robotsMeta}  <link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}">
   </style>
 </head>
 <body>
-  <div class="article-site-frame">
-  <div class="article-colophon micro">Ordbok · K. F. Söderwall (1884–1973)</div>
+  <div class="sidram">
+  <div class="startsida ap-rot ap-undersida">
   ${renderToStaticMarkup(React.createElement(NavigationContent, { active: '/ordbok', homeOrigin: 'https://fornsvenska.se' }))}
 
-  <main class="site-container">
+  </div>
+  <main id="ap-main" class="site-container">
+    <p class="micro mb-4">Ordbok · K. F. Söderwall (1884–1973)</p>
     <nav aria-label="Brödsmulor och återgång" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
       <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
         <a href="https://fornsvenska.se/ordbok?letter=${encodeURIComponent(post.letterSection)}" style="border:1px solid var(--ink);background:var(--panel);padding:0.4rem 0.8rem;text-decoration:none;color:inherit;font-size:0.85rem;">
@@ -294,7 +294,6 @@ ${robotsMeta}  <link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}">
 
         <div>
           <button id="bokmarke-knapp" data-post="${bookmarkDataJson}" style="background:var(--paper);border:1px solid var(--ink);padding:0.4rem 0.8rem;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;gap:0.4rem;">
-            <span id="bokmarke-ikon">☆</span>
             <span id="bokmarke-text">Spara ord</span>
           </button>
         </div>
@@ -322,6 +321,7 @@ ${robotsMeta}  <link rel="canonical" href="${escapeAttr(meta.canonicalUrl)}">
       </div>
     </footer>
   </main>
+  ${renderToStaticMarkup(React.createElement(Sidfot, { hem: 'https://fornsvenska.se/' }))}
   </div>
 
   <script src="/assets/article-bookmarks.js" defer></script>

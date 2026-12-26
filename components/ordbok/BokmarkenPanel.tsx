@@ -91,7 +91,7 @@ export default function BokmarkenPanel({
       role="dialog"
       aria-modal="true"
       aria-label="Min personliga ordlista"
-      className="fixed inset-0 z-50 flex items-stretch justify-end bg-ink/40 backdrop-blur-[1px]"
+      className="fixed inset-0 z-[120] flex items-stretch justify-end bg-ink/40 backdrop-blur-[1px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onStang();
       }}
@@ -101,7 +101,7 @@ export default function BokmarkenPanel({
         <header className="px-4 py-3 bg-ink text-paper flex items-center justify-between gap-3 border-b border-ink shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-accent text-[1.1rem] leading-none" aria-hidden="true">
-              ★
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor"><path d="M1 1h10v13L6 10l-5 4Z" /></svg>
             </span>
             <span className="nano tracking-[0.12em] font-medium truncate">
               MIN PERSONLIGA ORDLISTA
@@ -178,7 +178,7 @@ export default function BokmarkenPanel({
                 title="Ladda ner Anki flashcards (.txt) med framsida, baksida och kontextmeningar"
                 className="nano px-2 py-0.5 border border-ink bg-panel hover:bg-ink hover:text-paper disabled:opacity-40 transition-colors"
               >
-                Anki ⚡
+                Anki
               </button>
               <button
                 type="button"
@@ -206,12 +206,9 @@ export default function BokmarkenPanel({
         <div className="flex-1 overflow-y-auto divide-y divide-ink/20">
           {sparadeOrd.length === 0 ? (
             <div className="p-8 text-center flex flex-col items-center gap-3">
-              <span className="text-3xl text-ink/30" aria-hidden="true">
-                ☆
-              </span>
               <p className="doc-body text-[1.05rem]">Din personliga ordlista är tom ännu.</p>
               <p className="text-[0.66rem] leading-[1.6] opacity-70 max-w-[42ch]">
-                Klicka på <strong>★ Spara ord</strong> i en artikel i ordboken eller i
+                Klicka på <strong>Spara ord</strong> i en artikel i ordboken eller i
                 klicka-på-ord-panelen i lästexterna för att samla ord du vill repetera.
               </p>
             </div>

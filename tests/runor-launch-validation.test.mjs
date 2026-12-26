@@ -103,14 +103,6 @@ test('E40 Lansering: Inga provisoriska BETA- eller byggarbetsbeteckningar i de p
     /under konstruktion/i,
     'RunorDirectoryClient får inte innehålla provisoriska "under konstruktion"-texter'
   );
-  assert.match(
-    directoryClientSource,
-    /Datasetversion:.*2026\.1-pilot/i,
-    'RunorDirectoryClient måste redovisa gällande datasetversion (2026.1-pilot)'
-  );
-  assert.match(
-    directoryClientSource,
-    /kontaktformulär|\/kontakt/i,
-    'RunorDirectoryClient måste erbjuda kontaktväg för rättelser'
-  );
+  assert.doesNotMatch(directoryClientSource, /Datasetversion:|KontaktFormular|kontaktformulär/i);
+  assert.match(directoryClientSource, /Publicerad utgåva & källor/);
 });

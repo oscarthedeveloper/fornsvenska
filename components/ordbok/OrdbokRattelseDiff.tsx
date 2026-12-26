@@ -3,7 +3,7 @@ import { beraknaRattelseDiff } from "@/lib/ordbok/rattelseDiff";
 
 /**
  * Tydlig visuell jämförelse (diff) mellan källans originalimport och den redaktionella rättelsen.
- * Utformad enligt designsystemet (paper #FDFBEF, panel #FFFFFF, ink #111111, accent #FF5C39, Martian Mono & Newsreader).
+ * Utformad enligt designsystemet (paper #FDFBEF, panel #FFFFFF, ink #111111, accent #FF5C39, IBM Plex Sans & Newsreader).
  */
 export default function OrdbokRattelseDiff({
   post,

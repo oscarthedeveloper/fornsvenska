@@ -8,7 +8,7 @@ if (button) {
   button.disabled = true;
   const render = (list: {id:string}[]) => {
     saved = list.some(item => item.id === post.id);
-    document.getElementById('bokmarke-ikon')!.textContent = saved ? '★' : '☆';
+    button.setAttribute('aria-pressed', String(saved));
     document.getElementById('bokmarke-text')!.textContent = saved ? 'Sparat' : 'Spara ord';
     button.disabled = false;
   };

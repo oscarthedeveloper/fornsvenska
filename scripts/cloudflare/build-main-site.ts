@@ -4,7 +4,7 @@
  * Monterar en fullständig, 100 % statisk distribution till `dist/www`
  * baserad på Next.js statiska prerendering och Fornsvenska.se-snapshoten.
  *
- * - Innehåller startsida, grammatik, textarkiv, resurser, runinskrifter och kontakt.
+ * - Innehåller startsida, grammatik, textarkiv, resurser, och runinskrifter.
  * - Egen 404.html för felfall på Cloudflare Pages edge.
  * - 68 prefixregler i `_redirects` för gamla ordbokslänkar till ord-01..07.fornsvenska.se.
  * - Storage Bridge för personliga ordlistans delade data (CF04).
@@ -241,7 +241,7 @@ export async function buildMainSite(): Promise<BuildResult> {
   }
 
   // D: Resurser
-  for (const route of ["ordbok", "admin", "resurser", "resurser/vastgotalagen", "kontakt"]) {
+  for (const route of ["ordbok", "admin", "resurser", "resurser/vastgotalagen"]) {
     const p = path.join(OUT_DIR, `${route}.html`);
     try {
       await fs.access(p);

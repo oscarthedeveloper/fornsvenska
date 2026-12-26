@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { RunicInscription } from '@/lib/runor/types';
 import { RUNIC_LINGUISTIC_BRIDGES } from '@/lib/runor/library';
-import { getGuidedReadingForSignum } from '@/lib/runor/reading-segments';
-import RunorReadingGuide from './RunorReadingGuide';
 
 interface Props {
   inscription: RunicInscription;
@@ -16,7 +14,6 @@ interface Props {
 
 export default function RunorDetailView({ inscription, previousSlug, nextSlug }: Props) {
   const item = inscription;
-  const guidedReading = getGuidedReadingForSignum(item.canonicalSignum);
   const firstImg = item.images[0];
   const isLost = item.carrier.preservationStatus === 'forlorad';
   const isFragment = item.carrier.preservationStatus === 'bevarad_i_fragment';
@@ -92,16 +89,7 @@ export default function RunorDetailView({ inscription, previousSlug, nextSlug }:
 
   return (
     <article className="runor-detail-container">
-      {/* Brödsmulor & Navigering */}
-      <nav className="runor-detail-nav" aria-label="Brödsmulor">
-        <div className="breadcrumbs">
-          <Link href="/">svenska.dev</Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/runor">Runor</Link>
-          <span aria-hidden="true">/</span>
-          <span className="current">{item.canonicalSignum}</span>
-        </div>
-
+      <nav className="runor-detail-nav" aria-label="Bläddra mellan inskrifter">
         <div className="detail-prev-next">
           {previousSlug ? (
             <Link href={`/runor/${previousSlug}`} className="nav-arrow-link" title="Föregående inskrift">
@@ -130,7 +118,6 @@ export default function RunorDetailView({ inscription, previousSlug, nextSlug }:
             {isLost ? 'Förlorad inskrift' : isFragment ? 'Fragment' : 'Bevarad'}
           </span>
           {isMetrical && <span className="detail-metrical-badge">Versmått (Fornyrðislag)</span>}
-          <span className="detail-review-badge">Granskad pilot v1.0</span>
         </div>
 
         <h1 className="detail-title">{item.name || item.canonicalSignum}</h1>
@@ -180,11 +167,6 @@ export default function RunorDetailView({ inscription, previousSlug, nextSlug }:
               </div>
             )}
           </section>
-
-          {/* Stegad läsning och källplansch (E32 / Krav K11) */}
-          {guidedReading && (
-            <RunorReadingGuide guide={guidedReading} />
-          )}
 
           {/* 2. Textlager och läsningar */}
           <section className="detail-section text-layers-section">

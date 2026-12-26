@@ -105,7 +105,6 @@ test('CF07: Statiskt huvudbygge och filbudget för Cloudflare Pages', async () =
     '_headers',
     'ordbok/storage-bridge.html',
     'resurser/vastgotalagen.html',
-    'kontakt.html',
     'runor.html',
     'texter.html',
     'grammatik.html',
@@ -178,11 +177,8 @@ test('CF07: Ren statisk webbserver betjänar publika läsrutter och 404', async 
     const textBok = await resBok.text();
     assert.ok(textBok.includes('Västgötalagen') || textBok.includes('Bokvy'), 'Bokvyn saknas');
 
-    // 7. Kontakt (200 OK)
-    const resKontakt = await fetch(`${baseUrl}/kontakt`);
-    assert.equal(resKontakt.status, 200);
-    const textKontakt = await resKontakt.text();
-    assert.ok(textKontakt.includes('Kontakt och rättelser'), 'Kontaktsidan saknar rubrik');
+    // Kontaktsidan är borttagen.
+    assert.equal((await fetch(`${baseUrl}/kontakt`)).status, 404);
 
     // 8. Egen 404-sida vid felaktig URL
     const res404 = await fetch(`${baseUrl}/en-sida-som-absolut-inte-finns-12345`);
@@ -295,10 +291,8 @@ test('CF07: Extern tillgångsinventering (kartor och specialtypsnitt)', async ()
   assert.ok(mapCode.includes('OpenStreetMap'), 'Kartan saknar OpenStreetMap-attribution');
   assert.ok(mapCode.includes('tileerror'), 'Kartan saknar felhanterare för blockerade tiles');
 
-  // 2. Specialtypsnitt Noto Sans Runic för medeltida runor
   const layoutCode = await fs.readFile(path.join(ROOT, 'app', 'layout.tsx'), 'utf8');
-  assert.ok(
-    layoutCode.includes('Noto+Sans+Runic'),
-    'Layout saknar Noto Sans Runic för runvisning'
-  );
+  assert.match(layoutCode, /IBM_Plex_Sans/);
+  assert.match(layoutCode, /Newsreader/);
+  assert.doesNotMatch(layoutCode, /Martian_Mono|fonts.googleapis.com/);
 });

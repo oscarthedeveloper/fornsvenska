@@ -1,0 +1,193 @@
+.startsida.ap-rot.bibliotek-nav {
+  height: 0;
+  min-height: 0;
+  overflow: visible;
+}
+.bibliotek-katalog { padding-top: 85px; }
+.bibliotek-katalog > button { margin-left: 2rem; }
+.bibliotek-katalog .resurspanel-halla { top: 82px; }
+
+.bokrum {
+  --kant: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 410px;
+  padding-top: 84px;
+  background: black;
+  color: #f9f8f6;
+  font: 14px/1.35 var(--font-plex), sans-serif;
+}
+.bokrum-topp, .bokrum-sok {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--kant);
+}
+.bokrum-topp h1 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -.04em; }
+.bokrum-verktyg { position: relative; display: flex; margin-right: -10px; }
+.bokrum-verktyg > button, .bokrum-pilar button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+.bokrum-verktyg svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.bokrum-sok { gap: 12px; justify-content: flex-start; margin-block: 4px 12px; }
+.bokrum-sok input {
+  min-width: 0;
+  background: #151515;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 10px;
+}
+.bokrum-sok input { width: min(100%, 320px); }
+.bokrum-filter {
+  position: absolute;
+  top: 100%;
+  right: 10px;
+  z-index: 8;
+  width: 180px;
+  max-height: calc(100dvh - 136px);
+  overflow: auto;
+  border: 1px solid #fff5;
+  border-radius: 12px 0 12px 12px;
+  background: linear-gradient(125deg,#ffffff24,#ffffff09), #13131370;
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+}
+.bokrum-filter button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 11px;
+  color: #fffb;
+}
+.bokrum-filter button:last-child { border-top: 1px solid #fff3; }
+.bokrum-filter button:is(:hover, [aria-pressed=true]) { color: white; background: #ffffff10; }
+.bokrum-urval { align-self: flex-start; margin: 0 var(--kant) 8px; color: #ddd; }
+
+.bokrad {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: safe center;
+  overflow: auto hidden;
+  user-select: none;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.bokrad::-webkit-scrollbar { display: none; }
+.bokrad p { align-self: center; padding: 20px; }
+.bok {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 3px 3px 2px 2px;
+  transition: opacity .25s ease;
+}
+.bokrygg {
+  width: auto;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+.bok::before, .bok::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.bok::before {
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h120v120H0z'/%3E%3C/svg%3E");
+  opacity: .35;
+  mix-blend-mode: multiply;
+}
+.bok::after {
+  background:
+    linear-gradient(90deg, #0005, #fff2 8%, transparent 28%, #fff1 58%, #0001 88%, #0005),
+    linear-gradient(#0005, #fff4 2px, transparent 6px, transparent 96%, #0002 99%, #0005);
+  box-shadow: inset 1px 0 1px #fff3, inset -1px 0 2px #0005;
+}
+.bok:nth-child(3n)::after {
+  background: repeating-linear-gradient(90deg, transparent 0 1px, #14110e0c 1px 2px),
+    linear-gradient(90deg,#0006,#fff2 14%,transparent 38%,#0001 84%,#0005);
+}
+.bokrad[data-vald] .bok[aria-expanded=false] { opacity: .27; }
+.bok:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+.bokrum-pilar { display: flex; position: absolute; right: var(--kant); top: 130px; font-size: 21px; }
+.bokrum:has(.bokrum-sok) .bokrum-pilar { display: none; }
+.bokrum .sidfot { background: black; color: #ddd; }
+.bokrum .sidfot .oscarx-wordmark { color: #ddd; }
+
+.bokkort {
+  position: fixed;
+  z-index: 5;
+  width: min(216px, 100vw - 32px);
+  max-height: calc(100dvh - 86px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 15px;
+  color: white;
+  border-radius: 16px;
+  border: 1px solid #ffffff57;
+  background: #ffffff21;
+  box-shadow: 0 12px 32px #0006, inset 0 1px 1px #fff4;
+  backdrop-filter: blur(20px) saturate(135%) brightness(.78);
+  -webkit-backdrop-filter: blur(20px) saturate(135%) brightness(.78);
+  font-size: 11px;
+  animation: kort-in .22s ease-out;
+}
+.bokkort > span {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid #fff5;
+  border-radius: 18px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font: 8px var(--font-mono), monospace;
+}
+.bokkort h2 { margin: 12px 0 8px; font-size: 16px; font-weight: 600; line-height: 1.1; }
+.bokkort dl div { display: flex; justify-content: space-between; gap: 8px; }
+.bokkort dd { text-align: right; color: #fffd; }
+.bokkort p { border-top: 1px solid #fff3; margin-top: 8px; padding-top: 6px; font: italic 12px var(--font-display), serif; }
+.bokkort button {
+  width: 100%;
+  margin-top: 11px;
+  padding: 7px;
+  border-radius: 24px;
+  color: black;
+  background: white;
+}
+.bokpost {
+  width: min(640px, 94vw);
+  max-height: 85dvh;
+  margin: auto;
+  border-radius: 15px;
+  color: var(--ink);
+  font-family: var(--font-mono), monospace;
+  overflow-wrap: anywhere;
+}
+.bokpost::backdrop { background: #000a; backdrop-filter: blur(6px); }
+.bokpost > div > button { position: sticky; top: 0; width: 100%; padding: 14px; text-align: right; background: white; z-index: 1; }
+.bokpost .resurspanel { border: none; padding-top: 0; }
+@keyframes kort-in { from { opacity: 0; transform: scale(.94); } }
+@media (max-width: 600px) {
+  .bokrum-sok input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bok { transition: none; }
+  .bokkort { animation: none; }
+}

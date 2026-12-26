@@ -12,7 +12,7 @@ export async function validateDistribution(root=path.resolve('dist')){
   if(JSON.stringify(meta)!==JSON.stringify(releaseMetadata()))throw Error(`Mixed release versions: ${project}`);
   await walk(path.join(root,project));if(files>16000)throw Error(`File budget exceeded: ${project}`);report[project]={files,bytes};
  }
- for(const p of ['index.html','404.html','ordbok.html','admin.html','kontakt.html','ordbok/search-worker.js','ordbok/index-headwords.json','_worker.js','_routes.json'])await stat(path.join(root,'www',p));
+ for(const p of ['index.html','404.html','ordbok.html','admin.html','ordbok/search-worker.js','ordbok/index-headwords.json','_worker.js','_routes.json'])await stat(path.join(root,'www',p));
  for(const word of words){const file=path.join(root,`ord-${getArticleOwner(word.id).group}`,'ordbok',`${word.id}.html`);const html=await readFile(file,'utf8');if(!html.includes('rel="canonical"')||!html.includes('<h1')||!html.includes('artikel-text'))throw Error(`Incomplete article: ${word.id}`);}
  return {articles:words.length,projects:report};
 }

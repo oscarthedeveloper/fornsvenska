@@ -183,10 +183,10 @@ export default function RunorInteractiveMap({
               : 'Sockencentrum (approximativt läge för förlorad sten)';
 
           const popupContent = `
-            <div style="font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.45; max-width: 250px;">
+            <div style="font-family: var(--font-plex), sans-serif; font-size: 13px; line-height: 1.45; max-width: 250px;">
               <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
                 <strong style="font-size: 14px; color: #8b1e0f;">${f.properties.signum}</strong>
-                <span style="font-size: 10px; font-family: monospace; color: ${isLost ? '#92400e' : '#047857'};">
+                <span style="font-size: 10px; font-family: var(--font-plex), sans-serif; color: ${isLost ? '#92400e' : '#047857'};">
                   ${isLost ? 'Förlorad' : f.properties.carrierType}
                 </span>
               </div>
@@ -240,7 +240,7 @@ export default function RunorInteractiveMap({
                 border-radius: 50%;
                 display: grid;
                 place-items: center;
-                font-family: monospace;
+                font-family: var(--font-plex), sans-serif;
                 font-size: 12px;
                 font-weight: bold;
                 box-shadow: 0 2px 6px rgba(0,0,0,0.4);
@@ -256,7 +256,7 @@ export default function RunorInteractiveMap({
 
           // Bygg lista över alla inskrifter i klustret
           const clusterPopup = `
-            <div style="font-family: system-ui, sans-serif; font-size: 12px; line-height: 1.4; max-width: 270px;">
+            <div style="font-family: var(--font-plex), sans-serif; font-size: 12px; line-height: 1.4; max-width: 270px;">
               <div style="font-weight: 700; font-size: 13px; margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
                 ${count} inskrifter på denna plats
               </div>
@@ -353,7 +353,6 @@ export default function RunorInteractiveMap({
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-          <span style={{ fontSize: '18px' }} aria-hidden="true">⚠️</span>
           <h3 style={{ fontSize: '15px', color: '#8b1e0f', margin: 0, fontWeight: 600 }}>
             Interaktiv karta otillgänglig ({loadError})
           </h3>

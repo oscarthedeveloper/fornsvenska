@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Startsida from "@/components/start/Startsida";
-import { hamtaStartinnehall } from "@/lib/sidor";
+import Minivyer from "@/components/start/Minivyer";
+import "./resurser/bibliotek.css";
+import "./minivyer.css";
 import { genereraWebSiteJsonLd } from "@/lib/seo";
 
 export const revalidate = 86400;
@@ -17,7 +19,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const innehall = await hamtaStartinnehall();
   const websiteJsonLd = genereraWebSiteJsonLd();
 
   return (
@@ -26,7 +27,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <Startsida initial={innehall} />
+      <Startsida><Minivyer /></Startsida>
     </>
   );
 }

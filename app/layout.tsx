@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Martian_Mono } from "next/font/google";
+import { Newsreader, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import "./start.css";
 import AdminProvider from "@/components/admin/AdminContext";
@@ -7,8 +7,14 @@ import AdminBar from "@/components/admin/AdminBar";
 
 import { arPreviewMiljo } from "@/app/robots";
 
-/* Endast två familjer: hög-kontrast antikva till rubriker och siffror,
-   monospace till allt annat. Ingen grotesk. */
+const plex = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-plex",
+  display: "swap",
+});
+
 const display = Newsreader({
   subsets: ["latin"],
   /* 600 finns bara för **fet** i brödtexten — utan den skulle webbläsaren
@@ -16,13 +22,6 @@ const display = Newsreader({
   weight: ["400", "600"],
   style: ["normal", "italic"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const mono = Martian_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
   display: "swap",
 });
 
@@ -66,21 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="sv" className={`${display.variable} ${mono.variable}`}>
-      <head>
-        {/* Medeltidsrunorna saknas i de flesta systemtypsnitt — utan detta
-            renderas glyferna som tofu. Appliceras via klassen .rune. */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="sv" className={`${display.variable} ${plex.variable}`}>
       <body>
         <AdminProvider>
           {children}

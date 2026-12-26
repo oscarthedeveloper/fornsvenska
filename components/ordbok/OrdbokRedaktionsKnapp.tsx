@@ -31,7 +31,6 @@ export default function OrdbokRedaktionsKnapp({
         }`}
         title="Öppna redaktionellt rättelsegränssnitt för denna post"
       >
-        <span aria-hidden="true">✎</span>
         <span>{post.rattelse ? "Redaktionell rättelse (redigera)" : "Föreslå/granska rättelse"}</span>
       </button>
 

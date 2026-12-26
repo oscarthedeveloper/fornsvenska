@@ -1,9 +1,9 @@
-import Link from 'next/link';
-import NavigationContent from './NavigationContent';
-import BokmarkenTrigger from './ordbok/BokmarkenTrigger';
+import Toppmeny from "./start/Toppmeny";
 
-/** Same navigation content on the main site and static dictionary articles. */
 export default function Toppnav({ active }: { active?: string }) {
-  return <NavigationContent active={active} LinkComponent={Link}
-    bookmarkControl={<BokmarkenTrigger visaNoll={false} label="Ordlista" />} />;
+  return (
+    <div className="startsida ap-rot ap-undersida">
+      <Toppmeny active={active} navTema="light" />
+    </div>
+  );
 }

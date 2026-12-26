@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import SiteFrame from "@/components/SiteFrame";
+import "./bibliotek.css";
 import ResursBibliotek from "@/components/resurser/ResursBibliotek";
 import { hamtaBibliotek } from "@/lib/resurser";
 
@@ -17,9 +17,5 @@ export const metadata: Metadata = {
 export default async function ResursPage() {
   const bibliotek = await hamtaBibliotek();
 
-  return (
-    <SiteFrame centre="Resursbibliotek — katalog" active="/resurser">
-      <ResursBibliotek initial={bibliotek} />
-    </SiteFrame>
-  );
+  return <ResursBibliotek initial={bibliotek} />;
 }

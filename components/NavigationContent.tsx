@@ -1,42 +1,80 @@
-import React, { type ElementType, type ReactNode } from 'react';
-import Mark from './Mark';
+import React, { type ElementType, type ReactNode } from "react";
+import Mark from "./Mark";
 
-const LEFT = [
-  { label: 'Grammatik', href: '/grammatik' },
-  { label: 'Texter', href: '/texter' },
-  { label: 'Runor', href: '/runor' },
-  { label: 'Resursbibliotek', href: '/resurser' },
-];
-const RIGHT = [
-  { label: 'Ordbok', href: '/ordbok' },
-  { label: 'Kontakt', href: '/kontakt' },
+export const NAV_ITEMS = [
+  { label: "Grammatik", href: "/grammatik" },
+  { label: "Texter", href: "/texter" },
+  { label: "Ordbok", href: "/ordbok" },
+  { label: "Runor", href: "/runor" },
+  { label: "Resurser", href: "/resurser" },
 ];
 
-/** Shared markup for Next pages and independently hosted static dictionary articles. */
+// Samma sidhuvud i Next och i ordbokens fristående HTML utan JavaScript.
 export default function NavigationContent({
-  active, homeOrigin = '', LinkComponent = 'a', bookmarkControl,
+  active, homeOrigin = "", LinkComponent: Link = "a", bookmarkControl,
+  menuControl, navTema = "light",
 }: {
   active?: string;
   homeOrigin?: string;
   LinkComponent?: ElementType;
   bookmarkControl?: ReactNode;
+  menuControl?: ReactNode;
+  navTema?: "light" | "media";
 }) {
-  const links = (items: typeof LEFT) => items.map(({ label, href }) => (
-    <LinkComponent key={href} href={`${homeOrigin}${href}`}
-      className={`nav-link ${active === href ? 'underline underline-offset-4' : ''}`}
-      aria-current={active === href ? 'page' : undefined}>
-      {label}
-    </LinkComponent>
-  ));
   return (
-    <header className="start-nav">
-      <nav className="start-lankar" aria-label="Huvudnavigering">{links(LEFT)}</nav>
-      <LinkComponent href={`${homeOrigin}/`} className="start-marke" aria-label="Fornsvenska Studielabbet">
-        <Mark /><span className="display">Fornsvenska</span>
-      </LinkComponent>
-      <nav className="start-lankar start-lankar-hoger items-center" aria-label="Övrigt">
-        {bookmarkControl}{links(RIGHT)}
-      </nav>
-    </header>
+    <>
+      <a href="#ap-main" className="ap-skip">
+        Hoppa till huvudinnehåll
+      </a>
+
+      {/* ==================================================================
+          TOPPNAVIGERING — Adaptiv APRÈS-bar (transparent över hero -> frostad)
+          ================================================================== */}
+      <header
+        className={`ap-nav ${navTema === "light" ? "ap-nav--light" : "ap-nav--media"}`}
+      >
+        <div className="ap-nav-bar">
+          <Link href={homeOrigin + "/"} className="ap-brand" aria-label="Fornsvenska.se — Startsida">
+            <Mark />
+            <span className="display ap-brand-ord">FORNSVENSKA</span>
+          </Link>
+
+          <nav aria-label="Huvudnavigering" className="ap-nav-mitt">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link href={homeOrigin + item.href} aria-current={active === item.href ? "page" : undefined} className="ap-nav-lank">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="ap-nav-hoger">
+            <div className="ap-nav-bokmarken">
+              {bookmarkControl}
+            </div>
+            <Link href={homeOrigin + "/ordbok"} className="ap-nav-cta">
+              <span className="ap-puls-prick" aria-hidden="true" />
+              <span>Slå i ordboken</span>
+            </Link>
+            {menuControl ?? (
+              <details className="ap-statiskt">
+                <summary className="ap-meny-knapp">Meny<i aria-hidden="true" /></summary>
+                <nav aria-label="Mobilnavigering">
+                  {NAV_ITEMS.map(item => (
+                    <a key={item.href} href={homeOrigin + item.href}
+                      aria-current={active === item.href ? "page" : undefined}>
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </details>
+            )}
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

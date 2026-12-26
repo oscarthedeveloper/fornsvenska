@@ -13,7 +13,9 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "Space Mono", "monospace"],
+        sans: ["var(--font-plex)", "sans-serif"],
+        serif: ["var(--font-display)", "serif"],
+        mono: ["var(--font-plex)", "sans-serif"],
       },
     },
   },

@@ -56,7 +56,7 @@ export default function ModerntForklaringsstod({
               className="nano px-2 py-0.5 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors"
               title="Redigera den moderna förklaringen"
             >
-              ✎ {arKurerad ? "Redigera förklaring" : "+ Skriv kurerad förklaring"}
+              {arKurerad ? "Redigera förklaring" : "+ Skriv kurerad förklaring"}
             </button>
           )}
 

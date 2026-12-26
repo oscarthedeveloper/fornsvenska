@@ -7,6 +7,7 @@
    PALETT — exakt fem värden
    ------------------------------------------------------------------ */
 :root {
+  --font-mono: var(--font-plex); /* Äldre komponenter använder detta variabelnamn. */
   --paper: #FDFBEF;
   --paper-light: #FAF8ED;
   --panel: #FFFFFF;
@@ -52,7 +53,7 @@ body {
 }
 
 body {
-  font-family: var(--font-mono), "Space Mono", ui-monospace, monospace;
+  font-family: var(--font-plex), sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
 }
@@ -187,7 +188,7 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   TYPOGRAFI — två familjer, ingen grotesk
+   TYPOGRAFI — Newsreader och IBM Plex Sans
    ------------------------------------------------------------------ */
 .display {
   font-family: var(--font-display), Georgia, serif;
@@ -195,7 +196,7 @@ body {
 }
 
 .rune {
-  font-family: "Noto Sans Runic", var(--font-mono), "Segoe UI Historic", monospace;
+  font-family: var(--font-plex), sans-serif;
 }
 
 .micro {
@@ -2481,7 +2482,7 @@ button.tillganglighet-ruta {
 }
 
 .runsten-runor {
-  font-family: "Noto Sans Runic", var(--font-mono), monospace;
+  font-family: var(--font-plex), sans-serif;
   font-size: 23px;
   fill: #F2ECDD;
   opacity: 0.9;
@@ -3245,6 +3246,8 @@ button.tillganglighet-ruta {
    ========================================================================== */
 
 .runor-detail-container {
+  width: 100%;
+  overflow-wrap: anywhere;
   padding: 2rem clamp(1rem, 4vw, 4.5rem) 4rem;
   max-width: 1440px;
   margin: 0 auto;
@@ -3307,24 +3310,17 @@ button.tillganglighet-ruta {
   letter-spacing: .06em;
 }
 
-.detail-province-badge {
-  padding: .35rem .65rem;
-  background: var(--blue);
+.detail-province-badge,
+.detail-status-badge,
+.detail-metrical-badge {
   color: var(--ink);
-  font: 600 .68rem var(--font-mono), monospace;
-  text-transform: uppercase;
+  font: 500 .78rem/1.35 var(--font-plex), sans-serif;
+  letter-spacing: .025em;
 }
-
-.detail-status-badge {
-  padding: .35rem .65rem;
-  background: var(--green);
-  font: 600 .68rem var(--font-mono), monospace;
-  text-transform: uppercase;
-}
-
-.detail-status-badge.status-forlorad {
-  background: var(--coral);
-  color: white;
+.detail-status-badge,
+.detail-metrical-badge {
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--line);
 }
 
 .detail-review-badge {
@@ -3377,7 +3373,7 @@ button.tillganglighet-ruta {
   padding: 1.8rem;
   border: 1px solid var(--ink);
   background: var(--paper);
-  box-shadow: 6px 7px 0 var(--blue);
+  box-shadow: 4px 5px 0 var(--line);
 }
 
 .detail-quote {
@@ -3429,6 +3425,7 @@ button.tillganglighet-ruta {
 }
 
 .layer-code {
+  white-space: pre-wrap;
   margin: .4rem 0 .6rem;
   padding: .9rem;
   background: #1c1a17;
@@ -3504,7 +3501,7 @@ button.tillganglighet-ruta {
 .license-tag {
   font-size: .56rem;
   padding: .15rem .45rem;
-  background: var(--green);
+  border: 1px solid var(--line);
   color: var(--ink);
   font-weight: 600;
   text-transform: uppercase;
@@ -3670,7 +3667,7 @@ button.tillganglighet-ruta {
 /* Responsiva brytpunkter enligt E18 (360px, 768px, 1024px, 1440px) */
 @media (max-width: 1024px) {
   .runor-detail-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3752,16 +3749,6 @@ button.tillganglighet-ruta {
 /* ==========================================================================
    E26: LÄSVY, KÄLLVISNING & BILDZOOM
    ========================================================================== */
-
-.detail-metrical-badge {
-  padding: .2rem .5rem;
-  background: #fbf0d9;
-  border: 1px solid #d4a359;
-  color: #7a4d05;
-  font: 600 .58rem var(--font-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-}
 
 .detail-callout-banner {
   display: flex;
@@ -4141,26 +4128,18 @@ button.tillganglighet-ruta {
   color: var(--coral);
 }
 
-@font-face {
-  font-family: "Oscarx Wordmark";
-  src: url("/fonts/oscarx/wordmark.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 .oscarx-wordmark {
   display: inline-flex;
   align-items: baseline;
   padding: 6px 3px;
   color: var(--paper);
-  font: 700 clamp(20px, 5vw, 22px)/1 "Oscarx Wordmark", sans-serif;
-  letter-spacing: -0.105em;
   text-decoration: none;
   opacity: 0.85;
   transition: opacity 150ms;
 }
 
-.oscarx-wordmark span { color: var(--azure); }
 .oscarx-wordmark:is(:hover, :focus-visible) { opacity: 1; }
 .oscarx-wordmark:focus-visible { outline: 1px solid var(--azure); outline-offset: -2px; }
+
+code, kbd, pre, samp, .leaflet-container { font-family: var(--font-plex), sans-serif; }
+body p:not([data-avdelning="/grammatik"] p, [data-avdelning="/texter"] p) { font-family: var(--font-plex), sans-serif !important; }

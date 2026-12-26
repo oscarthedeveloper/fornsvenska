@@ -79,7 +79,7 @@ export default function BokmarkeKnapp({
             : "bg-paper text-ink/65 hover:text-ink hover:bg-panel"
         } ${className}`}
       >
-        <span aria-hidden="true">{sparad ? "★" : "☆"}</span>
+        <span aria-hidden="true"><svg width="12" height="16" viewBox="0 0 12 16" stroke="currentColor" fill={sparad ? "currentColor" : "none"}><path d="M1 1h10v13L6 10l-5 4Z" /></svg></span>
         <span className="sr-only">
           {sparad ? `Ta bort »${post.headwordDisplay}» från ordlistan` : `Spara »${post.headwordDisplay}» i ordlistan`}
         </span>
@@ -99,7 +99,7 @@ export default function BokmarkeKnapp({
       } ${className}`}
     >
       <span aria-hidden="true" className="text-[0.85rem] leading-none">
-        {sparad ? "★" : "☆"}
+        <svg width="12" height="16" viewBox="0 0 12 16" stroke="currentColor" fill={sparad ? "currentColor" : "none"}><path d="M1 1h10v13L6 10l-5 4Z" /></svg>
       </span>
       <span>{sparad ? "I min ordlista" : "Spara ord"}</span>
     </button>

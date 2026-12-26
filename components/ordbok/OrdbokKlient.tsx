@@ -219,18 +219,14 @@ export default function OrdbokKlient({
       <header className="flex flex-col gap-3">
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div className="flex flex-col gap-1">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="display text-[clamp(1.85rem,3.2vw,2.55rem)] leading-[1.08]">
-                Fornsvensk ordbok
+            <div className="flex flex-col items-start gap-2">
+              <h1 className="runor-main-title">
+                Fornsvensk <em>ordbok</em>
               </h1>
               <span className="nano border border-ink px-2 py-0.5 bg-panel">
                 Söderwall (1884–1918) + Supplement (1925–1973)
               </span>
             </div>
-            <p className="micro opacity-65">
-              41 744 källartiklar ur Språkbankens digitala LMF-utgåvor · Huvudverk (22 572) &amp;
-              Supplement (19 172)
-            </p>
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
@@ -239,9 +235,6 @@ export default function OrdbokKlient({
                 Söker i ordboken…
               </span>
             )}
-            <span className="nano opacity-55">
-              Svarstid: {sokResultat.executionTimeMs} ms
-            </span>
           </div>
         </div>
 
@@ -612,7 +605,7 @@ export default function OrdbokKlient({
               </ul>
             </div>
           ) : (
-            <ul className="divide-y divide-ink/25 max-h-[74vh] overflow-y-auto">
+            <ul className="relative divide-y divide-ink/25 max-h-[74vh] overflow-y-auto">
               {sokResultat.hits.map((hit) => {
                 const arAktiv = valdPost?.id === hit.id;
                 const itemHref = `${getArticleCanonicalUrl(hit.id)}${byggOrdbokQueryString({

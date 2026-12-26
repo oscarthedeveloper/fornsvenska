@@ -133,7 +133,7 @@ export default function OrdbokRattelserAdmin() {
             <Link href="/ordbok" className="underline hover:text-accent">
               /ordbok
             </Link>{" "}
-            och klicka på »✎ Redaktionell rättelse« för att föreslå eller granska en post.
+            och klicka på »Redaktionell rättelse« för att föreslå eller granska en post.
           </p>
         </div>
       ) : matchande.length === 0 ? (

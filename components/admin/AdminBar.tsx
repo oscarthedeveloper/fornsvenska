@@ -125,7 +125,7 @@ export default function AdminBar({
           title={konfliktVarning}
           onClick={() => setKonfliktVarning(null)}
         >
-          ⚠️ {konfliktVarning}
+          {konfliktVarning}
         </span>
       )}
 

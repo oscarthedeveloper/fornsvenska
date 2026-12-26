@@ -365,7 +365,7 @@ export default function RunorReadingGuide({ guide }: Props) {
                 borderRadius: '4px',
                 fontSize: '13px',
                 color: '#2d3748',
-                fontFamily: 'monospace',
+                fontFamily: 'var(--font-plex), sans-serif',
                 marginTop: '3px',
               }}
             >

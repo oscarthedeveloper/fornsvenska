@@ -51,7 +51,7 @@ export default function RunorServerListReserve({ inscriptions }: Props) {
                 <span
                   style={{
                     fontSize: '11px',
-                    fontFamily: 'monospace',
+                    fontFamily: 'var(--font-plex), sans-serif',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     background: isLost ? '#fef3c7' : '#ecfdf5',

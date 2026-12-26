@@ -244,7 +244,7 @@ export default function RunicEditorialAdmin({
                     </span>
                   </div>
                   <div style={{ fontSize: '11px', color: '#718096', marginTop: '4px' }}>
-                    Rev {draft.revision} · {draft.manualCuration ? '✏️ Manuell rättelse' : 'Råimport'} · Granskare: {draft.assignedReviewer || 'Ingen tilldelad'}
+                    Rev {draft.revision} · {draft.manualCuration ? 'Manuell rättelse' : 'Råimport'} · Granskare: {draft.assignedReviewer || 'Ingen tilldelad'}
                   </div>
                 </li>
               );
